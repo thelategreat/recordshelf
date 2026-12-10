@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RecordShelf</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="record" aria-hidden="true"></span>RecordShelf</a>
+    <nav aria-label="Music library">
+      <button id="library" class="nav-item active" aria-pressed="true">All albums</button>
+      <div class="shelf-heading"><h2>Shelves</h2><button id="new-shelf" class="icon-button" aria-label="New shelf">+</button></div>
+      <div id="shelves"></div>
+    </nav>
+    <div id="server" class="server">Connecting to Plex…</div>
+  </aside>
+  <main>
+    <header>
+      <div><h1 id="view-title">All albums</h1><p id="count"></p></div>
+      <button id="refresh" class="secondary">Refresh library</button>
+    </header>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search albums or artists" aria-label="Search albums or artists">
+      <select id="sort" aria-label="Sort albums">
+        <option value="artist">Artist</option>
+        <option value="title">Album title</option>
+        <option value="year">Newest release</option>
+        <option value="shelf" hidden>Date added to shelf</option>
+      </select>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <div id="albums" class="albums"></div>
+    <button id="more" class="secondary more" hidden>Show more albums</button>
+  </main>
+  <footer id="player" hidden>
+    <div><strong id="now-title"></strong><small id="now-context"></small></div>
+    <div id="local-controls" class="play-controls">
+      <button type="button" class="icon-button" id="previous" aria-label="Previous track">‹</button>
+      <audio id="audio" controls preload="metadata"></audio>
+      <button type="button" class="icon-button" id="next" aria-label="Next track">›</button>
+    </div>
+    <div id="remote-controls" class="play-controls" hidden>
+      <button data-command="previous" class="secondary">Previous</button>
+      <button data-command="pause" class="secondary">Pause</button>
+      <button data-command="resume" class="secondary">Resume</button>
+      <button data-command="next" class="secondary">Next</button>
+    </div>
+  </footer>
+  <dialog id="shelf-dialog">
+    <form id="shelf-form">
+      <h2>New shelf</h2>
+      <label for="shelf-name">Shelf name</label>
+      <input id="shelf-name" maxlength="80" required autofocus>
+      <p id="shelf-error" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="shelf-dialog">Cancel</button><button class="primary">Create shelf</button></div>
+    </form>
+  </dialog>
+  <dialog id="album-dialog" aria-labelledby="album-title">
+    <div class="album-heading">
+      <div><h2 id="album-title"></h2><p id="album-artist"></p></div>
+      <button class="icon-button" type="button" data-close="album-dialog" aria-label="Close album">×</button>
+    </div>
+    <div class="dialog-actions album-actions">
+      <button id="play-here" class="primary" disabled>Play here</button>
+      <button id="resume" class="secondary" hidden>Resume</button>
+      <button id="find-players" class="secondary">Find Plex players</button>
+    </div>
+    <div id="device-picker" class="dialog-actions" hidden>
+      <select id="devices" aria-label="Plex player"></select>
+      <button id="play-device" class="primary">Play on device</button>
+    </div>
+    <p id="album-status" class="status" role="status"></p>
+    <details class="membership"><summary>Shelves</summary><div id="memberships"></div></details>
+    <ol id="tracks" class="tracks"></ol>
+  </dialog>
+</body>
+</html>

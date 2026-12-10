@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: recordshelf
+      POSTGRES_PASSWORD: recordshelf
+      POSTGRES_DB: recordshelf
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - recordshelf-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recordshelf -d recordshelf"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+volumes:
+  recordshelf-data:
